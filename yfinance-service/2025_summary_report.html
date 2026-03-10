@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 S&P 500 Open Price Strategy Backtest Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .summary-card {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background-color: #3498db;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .stat-label {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .positive {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .negative {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .win-rate {
+            background-color: #2ecc71;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .profit-factor {
+            background-color: #9b59b6;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .trade-count {
+            background-color: #f39c12;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .highlight-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>2025 S&P 500 Open Price Strategy Backtest Summary</h1>
+        
+        <div class="summary-card">
+            <h2>Strategy Overview</h2>
+            <p><strong>Rule:</strong> If open price is high relative to recent prices → BUY<br>
+            If price never goes under open price during the day → HOLD<br>
+            Sell before market close</p>
+            <p><strong>Period:</strong> January 1, 2025 - December 31, 2025</p>
+            <p><strong>Initial Investment:</strong> $10,000 per stock (Total: $50,000)</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3>Combined Portfolio Results</h3>
+            <p><strong>Initial Investment:</strong> $50,000.00</p>
+            <p><strong>Final Value:</strong> $15,019.84</p>
+            <p><strong>Total Return:</strong> <span class="negative">-69.96%</span></p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Stocks Analyzed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">846</div>
+                <div class="stat-label">Total Trades</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">-69.96%</div>
+                <div class="stat-label">Avg Return</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">0/5</div>
+                <div class="stat-label">Winners/Losers</div>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">-54.57%</div>
+                <div class="stat-label">Best Performer (MSFT)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">-79.21%</div>
+                <div class="stat-label">Worst Performer (AMZN)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">44.71%</div>
+                <div class="stat-label">Avg Win Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">-82.31%</div>
+                <div class="stat-label">Avg Max Drawdown</div>
+            </div>
+        </div>
+        
+        <h2>Top Performers</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Symbol</th>
+                    <th>Total Return</th>
+                    <th>Max Drawdown</th>
+                    <th>Final Value</th>
+                    <th>Trades</th>
+                    <th>Win Rate</th>
+                    <th>Profit Factor</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+                <tr>
+                    <td>1</td>
+                    <td><strong>MSFT</strong></td>
+                    <td class="negative">-54.57%</td>
+                    <td class="negative">-65.09%</td>
+                    <td>$4542.72</td>
+                    <td><span class="trade-count">156</span></td>
+                    <td><span class="win-rate">40.38%</span></td>
+                    <td><span class="profit-factor">0.51</span></td>
+                </tr>
+        
+                <tr>
+                    <td>2</td>
+                    <td><strong>TSLA</strong></td>
+                    <td class="negative">-67.37%</td>
+                    <td class="negative">-80.80%</td>
+                    <td>$3263.16</td>
+                    <td><span class="trade-count">153</span></td>
+                    <td><span class="win-rate">45.75%</span></td>
+                    <td><span class="profit-factor">1.26</span></td>
+                </tr>
+        
+                <tr>
+                    <td>3</td>
+                    <td><strong>GOOGL</strong></td>
+                    <td class="negative">-73.79%</td>
+                    <td class="negative">-85.15%</td>
+                    <td>$2621.33</td>
+                    <td><span class="trade-count">199</span></td>
+                    <td><span class="win-rate">45.23%</span></td>
+                    <td><span class="profit-factor">0.73</span></td>
+                </tr>
+        
+                <tr>
+                    <td>4</td>
+                    <td><strong>AAPL</strong></td>
+                    <td class="negative">-74.87%</td>
+                    <td class="negative">-97.99%</td>
+                    <td>$2513.23</td>
+                    <td><span class="trade-count">207</span></td>
+                    <td><span class="win-rate">46.38%</span></td>
+                    <td><span class="profit-factor">0.47</span></td>
+                </tr>
+        
+                <tr>
+                    <td>5</td>
+                    <td><strong>AMZN</strong></td>
+                    <td class="negative">-79.21%</td>
+                    <td class="negative">-82.51%</td>
+                    <td>$2079.40</td>
+                    <td><span class="trade-count">131</span></td>
+                    <td><span class="win-rate">45.80%</span></td>
+                    <td><span class="profit-factor">0.64</span></td>
+                </tr>
+        
+            </tbody>
+        </table>
+        
+        <h2>Win/Loss Summary</h2>
+        <div style="display: flex; justify-content: space-around; margin: 20px 0;">
+            <div style="text-align: center; padding: 15px; background-color: #d4edda; border-radius: 5px; flex: 1; margin: 0 5px;">
+                <div style="font-size: 24px; font-weight: bold; color: #155724;">{positive_return_stocks}</div>
+                <div style="color: #155724;">Stocks with Positive Returns</div>
+            </div>
+            <div style="text-align: center; padding: 15px; background-color: #f8d7da; border-radius: 5px; flex: 1; margin: 0 5px;">
+                <div style="font-size: 24px; font-weight: bold; color: #721c24;">{negative_return_stocks}</div>
+                <div style="color: #721c24;">Stocks with Negative Returns</div>
+            </div>
+        </div>
+        
+        <h2>Detailed Results</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Total Return</th>
+                    <th>Max Drawdown</th>
+                    <th>Final Value</th>
+                    <th>Trades</th>
+                    <th>Win Rate</th>
+                    <th>Profit Factor</th>
+                    <th>Best Trade</th>
+                    <th>Worst Trade</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+                <tr>
+                    <td><strong>MSFT</strong></td>
+                    <td class="negative">-54.57%</td>
+                    <td class="negative">-65.09%</td>
+                    <td>$4542.72</td>
+                    <td>156</td>
+                    <td>40.38%</td>
+                    <td>0.51</td>
+                    <td class="positive">+$23.02</td>
+                    <td class="negative">$-73.34</td>
+                </tr>
+        
+                <tr>
+                    <td><strong>TSLA</strong></td>
+                    <td class="negative">-67.37%</td>
+                    <td class="negative">-80.80%</td>
+                    <td>$3263.16</td>
+                    <td>153</td>
+                    <td>45.75%</td>
+                    <td>1.26</td>
+                    <td class="positive">+$237.55</td>
+                    <td class="negative">$-115.70</td>
+                </tr>
+        
+                <tr>
+                    <td><strong>GOOGL</strong></td>
+                    <td class="negative">-73.79%</td>
+                    <td class="negative">-85.15%</td>
+                    <td>$2621.33</td>
+                    <td>199</td>
+                    <td>45.23%</td>
+                    <td>0.73</td>
+                    <td class="positive">+$38.03</td>
+                    <td class="negative">$-113.93</td>
+                </tr>
+        
+                <tr>
+                    <td><strong>AAPL</strong></td>
+                    <td class="negative">-74.87%</td>
+                    <td class="negative">-97.99%</td>
+                    <td>$2513.23</td>
+                    <td>207</td>
+                    <td>46.38%</td>
+                    <td>0.47</td>
+                    <td class="positive">+$159.29</td>
+                    <td class="negative">$-803.50</td>
+                </tr>
+        
+                <tr>
+                    <td><strong>AMZN</strong></td>
+                    <td class="negative">-79.21%</td>
+                    <td class="negative">-82.51%</td>
+                    <td>$2079.40</td>
+                    <td>131</td>
+                    <td>45.80%</td>
+                    <td>0.64</td>
+                    <td class="positive">+$94.90</td>
+                    <td class="negative">$-79.56</td>
+                </tr>
+        
+            </tbody>
+        </table>
+        
+        <div class="footer">
+            Report generated on {datetime.now().strftime("%Y-%m-%d %H:%M:%S")} | 
+            2025 S&P 500 Open Price Strategy Backtest Summary
+        </div>
+    </div>
+</body>
+</html>
+    
